@@ -1,0 +1,46 @@
+﻿# .NET / сборки / артефакты
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+*.csproj.user
+*.publishproj
+publish/
+artifacts/
+
+# NuGet и пакеты
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+paket-files/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Visual Studio / VS Code
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.DotSettings.user
+
+# Тесты и покрытие
+TestResults/
+coverage*.json
+coverage*.xml
+*.coveragexml
+
+# Локальные секреты и ОС
+appsettings.*.json
+!appsettings.Development.json
+.DS_Store
+Thumbs.db
