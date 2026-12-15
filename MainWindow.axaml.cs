@@ -8,4 +8,10 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
     }
+
+    //Метод обработки нажатия на кнопку
+    private void Calculate_Click(object? sender, RoutedEventRgs e)
+    {
+        
+    }
 }

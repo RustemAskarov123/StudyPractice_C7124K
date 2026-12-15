@@ -1,9 +1,52 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="StudyPractice_C7124K_AskarovTest.MainWindow"
-        Title="StudyPractice_C7124K_AskarovTest">
-    Welcome to Avalonia!
+        Title="Расчёт параметров прямоугольника"
+        Width="600" Height="450"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="15">
+        <!-- Заголовок страницы -->
+        <TextBlock DockPanel.Dock="Top" 
+            Text="Параметры прямоугольника" 
+            FontSize="20" 
+            FontWeight="Bold"   
+            HorizontalAlignment="Center" 
+            Margin="0,0,0,15"/>
+        <!-- Основная область ввода и вычислений -->
+        <StackPanel Spacing="10">
+            <!-- Поле 1: Сторона А -->
+            <TextBlock Text="Введите длину стороны A (см):"/>
+            <TextBox Name="InputA" Watermark="Например: 5.5"/>
+            <!-- Поле 2: Сторона Б -->
+            <TextBlock Text="Введите ширину стороны B (см):"/>
+            <TextBox Name="InputB" Watermark="Например: 3"/>
+            <!-- Группа выбора операции (RadioButton) -->
+            <TextBlock Text="Выберите вычисляемый показатель:" 
+            FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <RadioButton Name="RadioArea" 
+                Content="Рассчитать площадь (S)" 
+                GroupName="OpGroup" 
+                IsChecked="True"/>
+            <RadioButton Name="RadioPerimeter" 
+                Content="Рассчитать периметр (P)" 
+                GroupName="OpGroup"/>
+            <!-- Флажок дополнительного условия -->
+            <CheckBox Name="CheckRound" Content="Округлить результат до целого числа"/>
+                <!-- Кнопка выполнения операции -->
+            <Button Name="CalculateButton" 
+                Content="Рассчитать" 
+                Click="Calculate_Click" 
+                HorizontalAlignment="Stretch" 
+                HorizontalContentAlignment="Center"
+                Margin="0,10,0,0"/>
+            <!-- Область вывода результата или ошибки -->
+            <TextBlock Name="ResultText" 
+                Text="Результат отобразится здесь" 
+                FontSize="16" 
+                FontWeight="Bold" 
+                Foreground="Blue" 
+                Margin="0,15,0,0" 
+                TextWrapping="Wrap"/>
+        </StackPanel>
+    </DockPanel>
 </Window>
