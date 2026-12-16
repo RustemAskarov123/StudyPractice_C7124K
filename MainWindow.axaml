@@ -3,7 +3,8 @@
         x:Class="StudyPractice_C7124K_AskarovTest.MainWindow"
         Title="Расчёт параметров прямоугольника"
         Width="600" Height="450"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://StudyPractice_C7124K_AskarovTest/assets/app.ico">
     <DockPanel Margin="15">
 
        
