@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="StudyPractice_C7124K_AskarovTest.AboutWindow"
+        Title="О программе"
+        Width="400"
+        Height="250"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="О программе"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="Учебное приложение"
+                   FontSize="16"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="Версия 1.0"
+                   HorizontalAlignment="Center"/>
+        <Button Content="Закрыть"
+                HorizontalAlignment="Center"
+                Click="Close_Click"/>
+    </StackPanel>
+</Window>

@@ -3,6 +3,8 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using System;
 using System.Globalization;
+using System.IO;
+using System.Net;
 
 namespace StudyPractice_C7124K_AskarovTest;
 
@@ -11,6 +13,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        LoadSettingsFromFile();
     }
 
     private void Calculate_Click(object? sender, RoutedEventArgs e)
@@ -106,5 +109,80 @@ public partial class MainWindow : Window
     private void MenuExit_Click(object? sender, RoutedEventArgs e)
     {
         Close();
+    }
+
+    private async void MenuAbout_Click(object? sender, RoutedEventArgs e)
+    {
+        var aboutWin = new AboutWindow();
+        await aboutWin.ShowDialog(this);
+    }
+
+
+    // Метод вызова окна настроек из главного меню
+    private async void MenuSettings_Click(object? sender, RoutedEventArgs e)
+    {
+        var settingsWin = new SettingsWindow();
+        await settingsWin.ShowDialog(this); // Модальный вызов
+
+        if (settingsWin.IsApplied)
+        {
+            // Применяем параметры к главному окну
+            ApplyWindowSettings(settingsWin.SelectedWidth,
+                settingsWin.SelectedBgColor);
+
+            // Сохраняем в файл settings.txt
+            SaveSettingsToFile(settingsWin.SelectedWidth,
+                settingsWin.SelectedBgColor);
+        }
+    }
+
+    private void ApplyWindowSettings(int width, string colorName)
+    {
+        this.Width = width;
+
+        if (colorName == "LightGray")
+            this.Background = Brushes.LightGray;
+        else
+            this.Background = Brushes.White;
+    }
+
+    private void SaveSettingsToFile(int width, string colorName)
+    {
+        try
+        {
+            using var writer = new StreamWriter("settings.txt", append: false);
+            writer.WriteLine($"{width};{colorName}");
+        }
+        catch (Exception ex)
+        {
+            ShowError($"Ошибка сохранения настроек: {ex.Message}");
+        }
+    }
+
+    // Загрузка настроек при старте приложения (вызывается в конструкторе MainWindow)
+    private void LoadSettingsFromFile()
+    {
+        if (!File.Exists("settings.txt"))
+            return; // Если файла нет, остаются значения по умолчанию
+
+        try
+        {
+            using var reader = new StreamReader("settings.txt");
+            string? line = reader.ReadLine();
+
+            if (!string.IsNullOrWhiteSpace(line))
+            {
+                string[] parts = line.Split(';');
+
+                if (parts.Length == 2 && int.TryParse(parts[0], out int w))
+                {
+                    ApplyWindowSettings(w, parts[1]);
+                }
+            }
+        }
+        catch
+        {
+            // Игнорируем поврежденный файл
+        }
     }
 }
