@@ -67,7 +67,7 @@ public partial class MainWindow : Window
             unit = "см";
         }
 
-        // 6. Учёт дополнительного условия (CheckBox)
+        // 6. Учёт дополнительного условия - (CheckBox)
         if (CheckRound.IsChecked == true)
         {
             result = Math.Round(result);
@@ -83,5 +83,28 @@ public partial class MainWindow : Window
     {
         ResultText.Foreground = Brushes.Red;
         ResultText.Text = $"Ошибка: {message}";
+    }
+
+    private void MenuClear_Click(object? sender, RoutedEventArgs e)
+    {
+        InputA.Text = string.Empty;
+        InputB.Text = string.Empty;
+        RadioArea.IsChecked = true;
+        CheckRound.IsChecked = false;
+        ResultText.Foreground = Brushes.Blue;
+        ResultText.Text = "Поля очищены. Введите новые данные.";
+    }
+
+
+
+    private void ToggleToolBar_Click(object? sender, RoutedEventArgs e)
+    {
+        // Переключение видимости панели инструментов
+        ToolBarPanel.IsVisible = !ToolBarPanel.IsVisible;
+    }
+
+    private void MenuExit_Click(object? sender, RoutedEventArgs e)
+    {
+        Close();
     }
 }

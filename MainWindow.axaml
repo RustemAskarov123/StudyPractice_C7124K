@@ -5,6 +5,45 @@
         Width="600" Height="450"
         WindowStartupLocation="CenterScreen">
     <DockPanel Margin="15">
+
+       
+        <!-- 1. Главное меню -->
+        <Menu DockPanel.Dock="Top" Background="#F0F0F0">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Выход" Click="MenuExit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Операции">
+                <MenuItem Header="Рассчитать" Click="Calculate_Click"/>
+                <MenuItem Header="Очистить всё" Click="MenuClear_Click"/>
+            </MenuItem>
+            <MenuItem Header="Вид">
+                <MenuItem Header="Панель инструментов"
+                          Name="MenuToggleToolBar"
+                          Click="ToggleToolBar_Click"/>
+            </MenuItem>
+            <MenuItem Header="Настройки">
+                <MenuItem Header="Параметры окна" Click="MenuSettings_Click"/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="О программе" Click="MenuAbout_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- 2. Панель инструментов (ToolBar) -->
+        <StackPanel Name="ToolBarPanel"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal"
+                    Background="#E5E5E5"
+                    Spacing="5">
+            <Button Content="Рассчитать" Click="Calculate_Click"/>
+            <Button Content="Очистить" Click="MenuClear_Click"/>
+            <Button Content="Настройки" Click="MenuSettings_Click"/>
+            <Button Content="О программе" Click="MenuAbout_Click"/>
+        </StackPanel>
+
+        <!-- Основное содержимое окна размещается ниже -->
+
+
         <!-- Заголовок страницы -->
         <TextBlock DockPanel.Dock="Top" 
             Text="Параметры прямоугольника" 
