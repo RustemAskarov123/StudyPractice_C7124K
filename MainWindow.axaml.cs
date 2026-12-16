@@ -1,4 +1,8 @@
 ﻿using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using System;
+using System.Globalization;
 
 namespace StudyPractice_C7124K_AskarovTest;
 
@@ -9,9 +13,75 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
-    //Метод обработки нажатия на кнопку
-    private void Calculate_Click(object? sender, RoutedEventRgs e)
+    private void Calculate_Click(object? sender, RoutedEventArgs e)
     {
-        
+        // 1. Чтение текста из полей ввода
+        string? textA = InputA.Text;
+        string? textB = InputB.Text;
+
+        // 2. Проверка на пустые поля
+        if (string.IsNullOrWhiteSpace(textA) || string.IsNullOrWhiteSpace(textB))
+        {
+            ShowError("Заполните все текстовые поля ввода!");
+            return;
+        }
+
+        // Замена точки на запятую для поддержки обоих десятичных разделителей
+        textA = textA.Replace(',', '.');
+        textB = textB.Replace(',', '.');
+
+        // 3. Безопасное числовое преобразование (double.TryParse)
+        if (!double.TryParse(textA, NumberStyles.Any,
+                CultureInfo.InvariantCulture, out double sideA))
+        {
+            ShowError("Значение стороны A должно быть корректным числом!");
+            return;
+        }
+
+        if (!double.TryParse(textB, NumberStyles.Any,
+                CultureInfo.InvariantCulture, out double sideB))
+        {
+            ShowError("Значение стороны B должно быть корректным числом!");
+            return;
+        }
+
+        // 4. Проверка предметных условий (длина и ширина должны быть > 0)
+        if (sideA <= 0 || sideB <= 0)
+        {
+            ShowError("Длина и ширина прямоугольника должны быть больше 0!");
+            return;
+        }
+
+        // 5. Выполнение вычислений в зависимости от выбранной радиокнопки
+        double result = 0;
+        string unit = "";
+
+        if (RadioArea.IsChecked == true)
+        {
+            result = sideA * sideB;
+            unit = "кв. см";
+        }
+        else if (RadioPerimeter.IsChecked == true)
+        {
+            result = 2 * (sideA + sideB);
+            unit = "см";
+        }
+
+        // 6. Учёт дополнительного условия (CheckBox)
+        if (CheckRound.IsChecked == true)
+        {
+            result = Math.Round(result);
+        }
+
+        // 7. Вывод успешного результата
+        ResultText.Foreground = Brushes.Green;
+        ResultText.Text = $"Успешно! Результат: {result:F2} {unit}";
+    }
+
+    // Вспомогательный метод вывода ошибки и сброса результата
+    private void ShowError(string message)
+    {
+        ResultText.Foreground = Brushes.Red;
+        ResultText.Text = $"Ошибка: {message}";
     }
 }
